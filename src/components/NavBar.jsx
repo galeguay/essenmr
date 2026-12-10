@@ -15,8 +15,8 @@ export default function Navbar() {
                     {/* Logo / Nombre */}
                     <a href="/" className="flex items-center">
                         <span className="relative ml-2">
-                            <img src="https://cgncsclwhqvwxytoibyw.supabase.co/storage/v1/object/public/images/logo_blanco.webp" alt="Logo" className="h-10" />
-                            {navidad && <XmasHat className="w-6 h-[18px] -top-[13px] left-[calc(61.3%-11px)] text-white" />}
+                            <img src="https://cgncsclwhqvwxytoibyw.supabase.co/storage/v1/object/public/images/logo_blanco.webp" alt="Logo" className="block h-10" />
+                            {navidad && <XmasHat className="text-white" />}
                         </span>
                     </a>
 
