@@ -13,8 +13,14 @@ import Seo from '../../components/Seo';
 import ContactCard from '../../components/ContactCard';
 import CtaCard from '../../components/CtaCard';
 import DecorPills from '../../components/DecorPills';
+import XmasIcon from '../../components/navidad/XmasIcon';
+import XmasGreeting from '../../components/navidad/XmasGreeting';
+import { isChristmasSeason } from '../../utils/season';
 import Reveal from '../../components/Reveal';
 import { typography } from '../../styles/typography';
+
+// En temporada navideña, las siluetas que reemplazan a las DecorPills en Novedades (se alternan).
+const XMAS_SILHOUETTES = ['tree', 'bauble', 'gift', 'bell'];
 
 const formatExpirationDateForBanner = (dateString) => {
     if (!dateString) return undefined;
@@ -40,6 +46,7 @@ export default function Home() {
     const { announcements, discounts, newProducts } = data;
     const loading = phase === 'loading';
     const showLoader = usePageLoader(loading);
+    const navidad = isChristmasSeason();
 
     useHomeScroll(phase);
 
@@ -75,6 +82,8 @@ export default function Home() {
 
             <div ref={contentRef} className={loading ? 'opacity-0' : ''} inert={loading}>
 
+                {navidad && <XmasGreeting />}
+
                 {announcements.map((announcement) => (
                     <AnnouncementBanner
                         key={announcement.id}
@@ -95,7 +104,11 @@ export default function Home() {
                             <span className="flex items-center flex-1 gap-2 lg:gap-3" aria-hidden="true">
                                 <span className="h-1.5 lg:h-2 flex-1 rounded-full bg-stone-200"></span>
                                 <span className="w-6 h-1.5 lg:w-10 lg:h-2 rounded-full bg-orange-200"></span>
-                                <span className="w-3 h-1.5 lg:w-4 lg:h-2 rounded-full bg-orange-300"></span>
+                                {navidad ? (
+                                    <XmasIcon name="star" strokeWidth={12} className="w-6 h-6 lg:w-7 lg:h-7 shrink-0 text-orange-400" />
+                                ) : (
+                                    <span className="w-3 h-1.5 lg:w-4 lg:h-2 rounded-full bg-orange-300"></span>
+                                )}
                             </span>
                         </h2>
                     </Reveal>
@@ -126,10 +139,19 @@ export default function Home() {
                                         effect={index % 2 === 1 ? "right" : "left"}
                                         className={`relative flex justify-center w-full ${index % 2 === 1 ? "lg:justify-start" : "lg:justify-end"}`}
                                     >
-                                        <DecorPills
-                                            tone={index % 2 === 1 ? "stone" : "orange"}
-                                            className={`absolute top-1/2 -translate-y-1/2 ${index % 2 === 1 ? "left-full ms-8" : "right-full me-8 items-end"}`}
-                                        />
+                                        {navidad ? (
+                                            <XmasIcon
+                                                name={XMAS_SILHOUETTES[index % XMAS_SILHOUETTES.length]}
+                                                strokeWidth={7}
+                                                draw
+                                                className={`hidden lg:block absolute top-1/2 -translate-y-1/2 w-24 h-24 text-orange-300 pointer-events-none ${index % 2 === 1 ? "left-full ms-8" : "right-full me-8"}`}
+                                            />
+                                        ) : (
+                                            <DecorPills
+                                                tone={index % 2 === 1 ? "stone" : "orange"}
+                                                className={`absolute top-1/2 -translate-y-1/2 ${index % 2 === 1 ? "left-full ms-8" : "right-full me-8 items-end"}`}
+                                            />
+                                        )}
                                         <NewReleaseCard
                                             productId={np.essen_id}
                                             title={np.name}
@@ -142,10 +164,14 @@ export default function Home() {
                                     </Reveal>
                                     {index < newProducts.length - 1 && (
                                         <div
-                                            className={`flex gap-2 lg:hidden ${index % 2 === 1 ? "self-start" : "self-end"}`}
+                                            className={`flex items-center gap-2 lg:hidden ${index % 2 === 1 ? "self-start" : "self-end"}`}
                                             aria-hidden="true"
                                         >
-                                            <span className="w-3 h-1.5 rounded-full bg-orange-300/70"></span>
+                                            {navidad ? (
+                                                <XmasIcon name="star" strokeWidth={12} className="w-4 h-4 text-orange-300" />
+                                            ) : (
+                                                <span className="w-3 h-1.5 rounded-full bg-orange-300/70"></span>
+                                            )}
                                             <span className="w-10 h-1.5 rounded-full bg-orange-200"></span>
                                             <span className="w-6 h-1.5 rounded-full bg-orange-100"></span>
                                         </div>
@@ -161,7 +187,11 @@ export default function Home() {
                     <div className="flex items-center justify-center gap-2 px-6 mb-8 lg:gap-3 lg:mb-12" aria-hidden="true">
                         <span className="w-14 h-1.5 lg:w-40 lg:h-2 rounded-full bg-orange-100"></span>
                         <span className="w-8 h-1.5 lg:w-16 lg:h-2 rounded-full bg-orange-200"></span>
-                        <span className="w-3 h-1.5 lg:w-4 lg:h-2 rounded-full bg-orange-300"></span>
+                        {navidad ? (
+                            <XmasIcon name="star" strokeWidth={11} className="w-6 h-6 lg:w-8 lg:h-8 shrink-0 text-orange-400" />
+                        ) : (
+                            <span className="w-3 h-1.5 lg:w-4 lg:h-2 rounded-full bg-orange-300"></span>
+                        )}
                         <span className="w-8 h-1.5 lg:w-16 lg:h-2 rounded-full bg-orange-200"></span>
                         <span className="w-14 h-1.5 lg:w-40 lg:h-2 rounded-full bg-orange-100"></span>
                     </div>

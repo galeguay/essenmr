@@ -62,3 +62,30 @@
     animation: none;
   }
 }
+
+/* Navidad (solo en temporada, ver utils/season.js) */
+/* Siluetas que se dibujan trazo a trazo al entrar en pantalla (XmasIcon con draw, dentro de un Reveal) */
+.xmas-draw * {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1.8s ease-out 0.4s;
+}
+.reveal[data-visible="true"] .xmas-draw * {
+  stroke-dashoffset: 0;
+}
+/* Bombitas de la guirnalda */
+@keyframes xmas-twinkle {
+  50% { opacity: 0.35; }
+}
+.xmas-twinkle {
+  animation: xmas-twinkle 2.7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-draw * {
+    stroke-dashoffset: 0;
+    transition: none;
+  }
+  .xmas-twinkle {
+    animation: none;
+  }
+}
