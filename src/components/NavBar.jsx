@@ -1,7 +1,11 @@
 import { useState } from "react";
+import { isChristmasSeason } from "../utils/season";
+import XmasGarland from "./navidad/XmasGarland";
+import XmasHat from "./navidad/XmasHat";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const navidad = isChristmasSeason();
 
     return (
         <nav className="fixed top-0 left-0 right-0 z-50 text-white bg-orange-600 shadow-xl">
@@ -10,7 +14,10 @@ export default function Navbar() {
 
                     {/* Logo / Nombre */}
                     <a href="/" className="flex items-center">
-                        <img src="https://cgncsclwhqvwxytoibyw.supabase.co/storage/v1/object/public/images/logo_blanco.webp" alt="Logo" className="h-10 ml-2" />
+                        <span className="relative ml-2">
+                            <img src="https://cgncsclwhqvwxytoibyw.supabase.co/storage/v1/object/public/images/logo_blanco.webp" alt="Logo" className="h-10" />
+                            {navidad && <XmasHat className="w-6 h-[18px] -top-[13px] left-[calc(61.3%-11px)] text-white" />}
+                        </span>
                     </a>
 
                     {/* Menú Desktop */}
@@ -87,6 +94,7 @@ export default function Navbar() {
                     </div>
                 )}
             </div>
+            {navidad && <XmasGarland />}
         </nav>
     );
 }
