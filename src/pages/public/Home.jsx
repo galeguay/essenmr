@@ -14,6 +14,7 @@ import ContactCard from '../../components/ContactCard';
 import CtaCard from '../../components/CtaCard';
 import DecorPills from '../../components/DecorPills';
 import XmasIcon from '../../components/navidad/XmasIcon';
+import XmasGreeting from '../../components/navidad/XmasGreeting';
 import { isChristmasSeason } from '../../utils/season';
 import Reveal from '../../components/Reveal';
 import { typography } from '../../styles/typography';
@@ -80,6 +81,8 @@ export default function Home() {
             <PageLoader visible={showLoader} />
 
             <div ref={contentRef} className={loading ? 'opacity-0' : ''} inert={loading}>
+
+                {navidad && <XmasGreeting />}
 
                 {announcements.map((announcement) => (
                     <AnnouncementBanner
