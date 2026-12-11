@@ -21,6 +21,8 @@ import { typography } from '../../styles/typography';
 
 // En temporada navideña, las siluetas que reemplazan a las DecorPills en Novedades (se alternan).
 const XMAS_SILHOUETTES = ['tree', 'bauble', 'gift', 'bell'];
+// En móvil, los separadores entre novedades alternan estos dibujos.
+const XMAS_SEPARATORS = ['tree', 'gift', 'bauble'];
 
 const formatExpirationDateForBanner = (dateString) => {
     if (!dateString) return undefined;
@@ -168,7 +170,7 @@ export default function Home() {
                                             aria-hidden="true"
                                         >
                                             {navidad ? (
-                                                <XmasIcon name="star" strokeWidth={12} className="w-4 h-4 text-orange-300" />
+                                                <XmasIcon name={XMAS_SEPARATORS[index % XMAS_SEPARATORS.length]} strokeWidth={9} className="w-6 h-6 text-orange-400" />
                                             ) : (
                                                 <span className="w-3 h-1.5 rounded-full bg-orange-300/70"></span>
                                             )}
